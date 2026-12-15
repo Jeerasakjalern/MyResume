@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Jeerasak Jaroenpol – Resume</title>
+<meta name="claude:search" content="A personal resume website for Jeerasak (Nine), a 20-year-old computer science student. Pastel pink theme with a deep blue and purple dark mode. Visitors can switch themes, edit details, add skills, hobbies and projects, and export the resume as a PDF.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<style>
+:root{
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+  --bg:#fff4f8;--surface:#ffffff;--soft:#ffe3ee;--text:#4a2a38;--muted:#8a6575;--line:#f6cfdd;
+  --accent:#f48fb1;--accent-ink:#4a1a2e;--accent-text:#b8316a;
+  --c1:#ffd9e6;--c2:#e8dcfb;--c3:#d6f2e6;--c4:#ffe6d3;
+  --shadow:0 10px 30px rgba(244,143,177,.18);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0e1030;--surface:#191c4b;--soft:#262a66;--text:#ece8ff;--muted:#a9a6d6;--line:#363a85;
+  --accent:#b69cff;--accent-ink:#150f33;--accent-text:#c9b6ff;
+  --c1:#3b2f7a;--c2:#27407f;--c3:#2d3a85;--c4:#4a2f86;--shadow:0 10px 30px rgba(0,0,0,.35);}}
+:root[data-theme="dark"]{
+  --bg:#0e1030;--surface:#191c4b;--soft:#262a66;--text:#ece8ff;--muted:#a9a6d6;--line:#363a85;
+  --accent:#b69cff;--accent-ink:#150f33;--accent-text:#c9b6ff;
+  --c1:#3b2f7a;--c2:#27407f;--c3:#2d3a85;--c4:#4a2f86;--shadow:0 10px 30px rgba(0,0,0,.35);}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'DM Sans',system-ui,sans-serif;line-height:1.6;transition:background .3s,color .3s}
+h1,h2,h3{font-family:'Young Serif',Georgia,serif;font-weight:400;margin:0;line-height:1.15}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;display:flex;gap:.5rem;justify-content:flex-end;flex-wrap:wrap;padding:.75rem 1.25rem;background:var(--bg);border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+button,input,textarea{font:inherit;color:inherit}
+.btn{border:1px solid var(--line);background:var(--surface);color:var(--text);padding:.5rem 1rem;border-radius:999px;cursor:pointer;font-weight:500;transition:transform .15s,background .2s}
+.btn:hover{background:var(--soft)}
+.btn:active{transform:scale(.96)}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:transparent;font-weight:700}
+.btn:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--accent-text);outline-offset:2px}
+.wrap{max-width:1040px;margin:0 auto;padding:2rem 1.25rem 4rem;display:grid;grid-template-columns:300px 1fr;gap:2rem;align-items:start}
+.side{position:sticky;top:5rem;background:var(--surface);border-radius:28px;padding:2rem 1.5rem;box-shadow:var(--shadow);text-align:center}
+.avatar{width:132px;height:132px;margin:0 auto 1.25rem;border-radius:58% 42% 55% 45%/50% 55% 45% 50%;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font-family:'Young Serif',serif;font-size:3.6rem}
+.side h1{font-size:1.75rem}
+.nick{color:var(--accent-text);font-weight:700;margin:.25rem 0 1rem}
+.facts{display:grid;gap:.6rem;text-align:left;margin-top:1.25rem}
+.fact{background:var(--soft);border-radius:16px;padding:.6rem .9rem}
+.fact small{display:block;color:var(--muted);font-size:.78rem}
+.fact b{font-weight:700}
+main{display:grid;gap:1.5rem;min-width:0}
+section{background:var(--surface);border-radius:28px;padding:1.75rem;box-shadow:var(--shadow)}
+section h2{font-size:1.5rem;margin-bottom:1rem}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem}
+.chip{display:inline-flex;align-items:center;gap:.4rem;padding:.35rem .9rem;border-radius:999px;font-weight:500}
+.chip:nth-child(4n+1){background:var(--c1)}.chip:nth-child(4n+2){background:var(--c2)}
+.chip:nth-child(4n+3){background:var(--c3)}.chip:nth-child(4n+4){background:var(--c4)}
+.x{border:0;background:none;cursor:pointer;font-size:1.1rem;line-height:1;padding:0 .1rem;opacity:.7}
+.x:hover{opacity:1}
+.proj{border-left:5px solid var(--accent);background:var(--soft);border-radius:0 18px 18px 0;padding:.9rem 1.1rem;margin-bottom:.85rem;display:flex;gap:1rem;justify-content:space-between}
+.proj h3{font-size:1.1rem;margin-bottom:.2rem}
+.proj p{margin:0;color:var(--muted)}
+.empty{color:var(--muted);margin:0}
+.add{display:flex;gap:.5rem;margin-top:1rem;flex-wrap:wrap}
+.add.col{flex-direction:column}
+input,textarea{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:.55rem .85rem;width:100%}
+.add input{flex:1 1 180px;width:auto}
+.fields{display:grid;gap:.5rem;margin-top:.75rem;text-align:left}
+.fields label{font-size:.8rem;color:var(--muted)}
+.toast{position:fixed;left:50%;bottom:calc(1.25rem + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--accent);color:var(--accent-ink);padding:.6rem 1.2rem;border-radius:999px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .25s}
+.toast.show{opacity:1}
+.avatar{overflow:hidden}.avatar img{width:100%;height:100%;object-fit:cover;display:block}
+.photoctl{display:flex;gap:.5rem;justify-content:center;flex-wrap:wrap;margin-bottom:1rem}
+.sh{display:flex;justify-content:space-between;align-items:center;gap:.5rem;margin-bottom:1rem}.sh h2{margin:0}
+.mv{display:flex;gap:.35rem}.mv .btn{padding:.2rem .7rem}
+.chip a{color:inherit}
+select{font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:.55rem .85rem}
+[hidden]{display:none!important}
+@media(max-width:820px){.wrap{grid-template-columns:1fr}.side{position:static}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="bar">
+  <button class="btn" id="themeBtn" aria-pressed="false">Dark mode</button>
+  <button class="btn" id="editBtn">Edit resume</button>
+  <button class="btn primary" id="pdfBtn">Export PDF</button>
+</div>
+
+<div class="wrap">
+  <aside class="side">
+    <div class="avatar" id="avatar">N</div>
+    <div class="photoctl" data-edit hidden><label class="btn" for="photoIn">Change photo</label><input type="file" id="photoIn" accept="image/*" hidden><button type="button" class="btn" id="photoRm">Remove</button></div>
+    <h1 id="vName"></h1>
+    <div class="nick" id="vNick"></div>
+    <div class="facts" data-view>
+      <div class="fact"><small>Age</small><b id="vAge"></b></div>
+      <div class="fact"><small>Major</small><b id="vMajor"></b></div>
+    </div>
+    <div class="fields" data-edit hidden>
+      <label for="iName">Full name</label><input id="iName">
+      <label for="iNick">Nickname</label><input id="iNick">
+      <label for="iAge">Age</label><input id="iAge" type="number" min="1" max="99">
+      <label for="iMajor">Major</label><input id="iMajor">
+    </div>
+  </aside>
+
+  <main>
+    <section data-sec="about">
+      <h2>About me</h2>
+      <p data-view id="vAbout" style="margin:0"></p>
+      <div data-edit hidden><textarea id="iAbout" rows="4" aria-label="About me"></textarea></div>
+    </section>
+
+    <section data-sec="skills">
+      <h2>Skills</h2>
+      <div class="chips" id="skills"></div>
+      <form class="add" data-edit hidden id="skillForm"><input id="skillIn" placeholder="Add a skill, e.g. Python" aria-label="New skill"><button class="btn primary">Add skill</button></form>
+    </section>
+
+    <section data-sec="projects">
+      <h2>Projects</h2>
+      <div id="projects"></div>
+      <form class="add col" data-edit hidden id="projForm">
+        <input id="projT" placeholder="Project title" aria-label="Project title">
+        <textarea id="projD" rows="2" placeholder="What did you build?" aria-label="Project description"></textarea>
+        <button class="btn primary" style="align-self:flex-start">Add project</button>
+      </form>
+    </section>
+
+    <section data-sec="hobbies">
+      <h2>Hobbies</h2>
+      <div class="chips" id="hobbies"></div>
+      <form class="add" data-edit hidden id="hobbyForm"><input id="hobbyIn" placeholder="Add a hobby, e.g. Drawing" aria-label="New hobby"><button class="btn primary">Add hobby</button></form>
+    </section>
+
+    <section data-sec="contact">
+      <h2>Contact</h2>
+      <div class="chips" id="contacts"></div>
+      <form class="add" data-edit hidden id="contactForm"><select id="contactType" aria-label="Contact type"></select><input id="contactIn" placeholder="e.g. nine@email.com or https://instagram.com/yourname" aria-label="Contact value"><button class="btn primary">Add contact</button></form>
+    </section>
+  </main>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const $=id=>document.getElementById(id);
+const DEF={name:"Jeerasak Jaroenpol",nick:"Nine",age:"20",major:"Computer Science",
+  about:"Hi, I’m Nine, a computer science student who loves turning ideas into things people can use.",
+  skills:["HTML","CSS","JavaScript","Problem solving"],hobbies:["Gaming","Music"],projects:[],photo:"",order:["about","skills","projects","hobbies","contact"],contacts:[]};
+let S=JSON.parse(JSON.stringify(DEF)),editing=false;
+try{const r=localStorage.getItem("nine-resume");if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
+function save(){try{localStorage.setItem("nine-resume",JSON.stringify(S))}catch(e){}}
+function toast(m){const t=$("toast");t.textContent=m;t.classList.add("show");clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove("show"),2600)}
+
+function xbtn(label,fn){const x=document.createElement("button");x.className="x";x.textContent="×";x.setAttribute("aria-label","Remove "+label);x.onclick=fn;return x}
+function chips(el,key){
+  el.innerHTML="";
+  if(!S[key].length){const p=document.createElement("p");p.className="empty";p.textContent="Nothing here yet. Turn on Edit resume to add some.";el.appendChild(p);return}
+  S[key].forEach((v,i)=>{
+    const c=document.createElement("span");c.className="chip";c.append(v);
+    if(editing)c.appendChild(xbtn(v,()=>{S[key].splice(i,1);save();render()}));
+    el.appendChild(c)});
+}
+function header(){
+  $("vName").textContent=S.name;$("vNick").textContent="“"+S.nick+"”";
+  $("vAge").textContent=S.age+" years old";$("vMajor").textContent=S.major;$("vAbout").textContent=S.about;
+  const av=$("avatar");av.textContent="";
+  if(S.photo&&S.photo.startsWith("data:image/")){const im=document.createElement("img");im.src=S.photo;im.alt="Profile photo of "+S.name;av.appendChild(im)}
+  else av.textContent=(S.nick||S.name||"?").trim().charAt(0).toUpperCase();
+}
+function render(){
+  document.querySelectorAll("[data-edit]").forEach(e=>e.hidden=!editing);
+  document.querySelectorAll("[data-view]").forEach(e=>e.hidden=editing);
+  $("editBtn").textContent=editing?"Done editing":"Edit resume";
+  header();chips($("skills"),"skills");chips($("hobbies"),"hobbies");applyOrder();renderContacts();
+  const P=$("projects");P.innerHTML="";
+  if(!S.projects.length){const p=document.createElement("p");p.className="empty";p.textContent="No projects yet. Turn on Edit resume to add your first one.";P.appendChild(p)}
+  S.projects.forEach((pr,i)=>{
+    const d=document.createElement("div");d.className="proj";
+    const b=document.createElement("div");
+    const h=document.createElement("h3");h.textContent=pr.t;const p=document.createElement("p");p.textContent=pr.d;
+    b.append(h,p);d.appendChild(b);
+    if(editing)d.appendChild(xbtn(pr.t,()=>{S.projects.splice(i,1);save();render()}));
+    P.appendChild(d)});
+}
+[["iName","name"],["iNick","nick"],["iAge","age"],["iMajor","major"],["iAbout","about"]].forEach(([id,k])=>{
+  $(id).addEventListener("input",e=>{S[k]=e.target.value;save();header()})});
+$("editBtn").onclick=()=>{editing=!editing;
+  if(editing){$("iName").value=S.name;$("iNick").value=S.nick;$("iAge").value=S.age;$("iMajor").value=S.major;$("iAbout").value=S.about}
+  render();if(!editing)toast("Changes saved")};
+function addList(formId,inId,key){$(formId).addEventListener("submit",e=>{e.preventDefault();const v=$(inId).value.trim();if(!v)return;S[key].push(v);$(inId).value="";save();render()})}
+addList("skillForm","skillIn","skills");addList("hobbyForm","hobbyIn","hobbies");
+$("projForm").addEventListener("submit",e=>{e.preventDefault();const t=$("projT").value.trim();if(!t){toast("Add a project title first");return}
+  S.projects.push({t,d:$("projD").value.trim()});$("projT").value="";$("projD").value="";save();render()});
+
+/* Photo, section order, contacts */
+const SECS=["about","skills","projects","hobbies","contact"],NAMES={about:"About me",skills:"Skills",projects:"Projects",hobbies:"Hobbies",contact:"Contact"};
+S.order=S.order.filter(k=>SECS.includes(k));SECS.forEach(k=>{if(!S.order.includes(k))S.order.push(k)});
+document.querySelectorAll("section[data-sec]").forEach(sec=>{
+  const h=sec.querySelector("h2"),w=document.createElement("div");w.className="sh";
+  sec.insertBefore(w,h);w.appendChild(h);
+  const m=document.createElement("span");m.className="mv";m.setAttribute("data-edit","");m.hidden=true;
+  [["↑",-1,"up"],["↓",1,"down"]].forEach(([t,dir,n])=>{const b=document.createElement("button");b.type="button";b.className="btn";b.textContent=t;
+    b.setAttribute("aria-label","Move "+NAMES[sec.dataset.sec]+" "+n);
+    b.onclick=()=>{const i=S.order.indexOf(sec.dataset.sec),j=i+dir;if(j<0||j>=S.order.length)return;[S.order[i],S.order[j]]=[S.order[j],S.order[i]];save();applyOrder()};
+    m.appendChild(b)});
+  w.appendChild(m)});
+function applyOrder(){const main=document.querySelector("main");S.order.forEach(k=>main.appendChild(document.querySelector('section[data-sec="'+k+'"]')))}
+
+$("photoIn").onchange=e=>{const f=e.target.files[0];e.target.value="";if(!f)return;
+  const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{
+    const s=300,c=document.createElement("canvas");c.width=c.height=s;const x=c.getContext("2d");
+    const m=Math.min(im.width,im.height);x.drawImage(im,(im.width-m)/2,(im.height-m)/2,m,m,0,0,s,s);
+    S.photo=c.toDataURL("image/jpeg",.85);save();header()};
+    im.onerror=()=>toast("Couldn’t read that image");im.src=r.result};r.readAsDataURL(f)};
+$("photoRm").onclick=()=>{S.photo="";save();header()};
+
+const CT=["Email","Phone","LINE","Instagram","Facebook","GitHub","LinkedIn","X","Other"];
+CT.forEach(t=>{const o=document.createElement("option");o.textContent=t;$("contactType").appendChild(o)});
+function renderContacts(){const el=$("contacts");el.innerHTML="";
+  if(!S.contacts.length){const p=document.createElement("p");p.className="empty";p.textContent="No contacts yet. Turn on Edit resume to add some.";el.appendChild(p);return}
+  S.contacts.forEach((c,i)=>{const ch=document.createElement("span");ch.className="chip";
+    const b=document.createElement("b");b.textContent=c.k+":";ch.appendChild(b);
+    let a;
+    if(/^https:\/\//i.test(c.v)){a=document.createElement("a");a.href=c.v;a.target="_blank";a.rel="noopener noreferrer"}
+    else if(c.k==="Email"&&/^[^\s@]+@[^\s@]+$/.test(c.v)){a=document.createElement("a");a.href="mailto:"+c.v}
+    else a=document.createElement("span");
+    a.textContent=c.v;ch.append(" ",a);
+    if(editing)ch.appendChild(xbtn(c.k,()=>{S.contacts.splice(i,1);save();render()}));
+    el.appendChild(ch)})}
+$("contactForm").addEventListener("submit",e=>{e.preventDefault();const v=$("contactIn").value.trim();if(!v)return;
+  S.contacts.push({k:$("contactType").value,v});$("contactIn").value="";save();render()});
+
+/* Theme */
+function applyTheme(t){document.documentElement.setAttribute("data-theme",t);$("themeBtn").textContent=t==="dark"?"Light mode":"Dark mode";$("themeBtn").setAttribute("aria-pressed",t==="dark")}
+let theme=matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light";
+try{theme=localStorage.getItem("nine-theme")||theme}catch(e){}
+applyTheme(theme);
+$("themeBtn").onclick=()=>{theme=theme==="dark"?"light":"dark";applyTheme(theme);try{localStorage.setItem("nine-theme",theme)}catch(e){}};
+
+/* PDF export */
+$("pdfBtn").onclick=async()=>{
+  try{
+    const dl=await claude.use("downloads");
+    if(!dl){toast("PDF download isn't available in this view");return}
+    const {jsPDF}=window.jspdf;const d=new jsPDF({unit:"pt",format:"a4"});
+    const W=d.internal.pageSize.getWidth(),H=d.internal.pageSize.getHeight(),M=48;let y=0;
+    d.setFillColor(248,187,208);d.rect(0,0,W,120,"F");
+    d.setTextColor(74,26,46);d.setFont("helvetica","bold");d.setFontSize(26);d.text(S.name,M,60);
+    d.setFont("helvetica","normal");d.setFontSize(13);d.text('"'+S.nick+'"  |  '+S.major+"  |  Age "+S.age,M,86);
+    if(S.photo&&S.photo.startsWith("data:image/jpeg"))d.addImage(S.photo,"JPEG",W-M-84,18,84,84);
+    y=156;
+    const need=n=>{if(y+n>H-M){d.addPage();y=M}};
+    const head=t=>{need(40);d.setFont("helvetica","bold");d.setFontSize(15);d.setTextColor(184,49,106);d.text(t,M,y);
+      d.setDrawColor(244,143,177);d.setLineWidth(1.5);d.line(M,y+6,W-M,y+6);y+=26};
+    const para=(t,size=11,color=[74,42,56])=>{d.setFont("helvetica","normal");d.setFontSize(size);d.setTextColor(...color);
+      d.splitTextToSize(t,W-2*M).forEach(l=>{need(16);d.text(l,M,y);y+=16})};
+    const SEC={about:()=>{head("About me");para(S.about||"-")},
+      skills:()=>{head("Skills");para(S.skills.length?S.skills.join("  |  "):"-")},
+      projects:()=>{head("Projects");if(!S.projects.length)para("-");
+        S.projects.forEach(p=>{need(40);d.setFont("helvetica","bold");d.setFontSize(12);d.setTextColor(74,42,56);d.text(p.t,M,y);y+=16;if(p.d)para(p.d,11,[110,80,95]);y+=6})},
+      hobbies:()=>{head("Hobbies");para(S.hobbies.length?S.hobbies.join("  |  "):"-")},
+      contact:()=>{head("Contact");if(!S.contacts.length)para("-");S.contacts.forEach(c=>para(c.k+": "+c.v))}};
+    S.order.forEach(k=>{SEC[k]();y+=14});
+    await dl.save({filename:"Jeerasak-Jaroenpol-Resume.pdf",data:d.output("blob")});
+    toast("PDF ready");
+  }catch(e){if(e&&e.code==="declined")return;toast("Could not export the PDF. Please try again.")}
+};
+render();
+</script>
+</body>
+</html>
